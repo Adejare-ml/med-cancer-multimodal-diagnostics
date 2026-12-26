@@ -1,5 +1,5 @@
 # Contract tests run against a fake predictor, so no torch here.
-fastapi==0.162.2
+fastapi==0.168.4
 python-multipart==0.0.32
 pydantic==2.14.4
 pillow==12.3.0
