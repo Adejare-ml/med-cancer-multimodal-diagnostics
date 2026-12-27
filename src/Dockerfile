@@ -1,5 +1,5 @@
 # Jvision API for a Hugging Face Space (Docker SDK, port 7860).
-FROM python:3.10-slim
+FROM python:3.11-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
@@ -9,7 +9,7 @@ WORKDIR /app
 # torch wheels first: big and rarely changed, so they cache as their own layer.
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
-        torch==2.3.1 torchvision==0.18.1
+        torch==2.16.0 torchvision==0.29.1
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
